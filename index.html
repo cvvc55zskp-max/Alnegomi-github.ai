@@ -1,956 +1,376 @@
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ALNEGOMI AI</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#090909;color:#eee;font-family:Arial,sans-serif}
-header{text-align:center;padding:40px 20px;background:linear-gradient(145deg,#080808,#302719)}
-h1{color:#d4af37;font-size:42px;letter-spacing:3px}
-h2,h3{color:#d4af37}
-main{max-width:1100px;margin:auto;padding:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-article,section{background:#151515;border:1px solid #9e8035;border-radius:14px;padding:24px;margin-bottom:20px}
-.price{font-size:32px;color:#d4af37}
-button{background:#d4af37;color:#111;border:0;border-radius:7px;padding:14px;cursor:pointer;font-weight:bold}
-input,select,textarea{width:100%;padding:14px;margin:8px 0;background:#222;color:white;border:1px solid #9e8035;border-radius:6px;font-family:inherit}
-footer{text-align:center;padding:30px;color:#d4af37}
-small{color:#bbb}
-.intro{max-width:750px;margin:20px auto;line-height:1.9}
-.contact-gold{background:#080808;color:#d4af37;text-align:center;padding:40px 15px}
-.contact-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:15px}
-.contact-buttons a{color:#d4af37;border:1px solid #d4af37;border-radius:12px;padding:20px 12px;width:115px;text-decoration:none;transition:.3s}
-.contact-buttons a:hover{background:#d4af37;color:#000}
-.contact-buttons i{display:block;font-size:32px;margin-bottom:12px}
-.submit-order{width:100%;font-size:17px;margin-top:12px}
-</style>
-</head>
-<body>
-
-<header>
-<button onclick="changeLanguage()">English / العربية</button>
-
-<img src="logo.png" alt="ALNEGOMI AI" style="display:block;margin:20px auto;width:300px;max-width:90%;height:auto;">
-
-<h1>ALNEGOMI AI</h1>
-
-<h2 data-en="Your Vision. Our Intelligence.">رؤيتك، ننفذها بالذكاء الاصطناعي</h2>
-
-<p class="intro" data-en="We transform your ideas into premium visual identities and innovative digital designs, combining creativity with artificial intelligence.">نحوّل أفكارك إلى هويات بصرية فاخرة وتصاميم رقمية مبتكرة، تجمع بين الإبداع وقوة الذكاء الاصطناعي.</p>
-
-<p data-en="Preview first. Pay after approval.">شاهد التصميم أولاً وادفع بعد الموافقة</p>
-</header>
-
-<main>
-<h2 data-en="Our Services">خدماتنا</h2>
-
-<div class="grid">
-
-<article>
-<h2>BASIC</h2>
-<p class="price">250 AED</p>
-<p data-en="Professional logo, two concepts and two revisions.">شعار احترافي، نموذجان وتعديلان.</p>
-<button onclick="choose(0)" data-en="Select Package">اختر الباقة</button>
-</article>
-
-<article>
-<h2>BUSINESS</h2>
-<p class="price">750 AED</p>
-<p data-en="Logo, visual identity and business card.">شعار وهوية بصرية وكرت أعمال.</p>
-<button onclick="choose(1)" data-en="Select Package">اختر الباقة</button>
-</article>
-
-<article>
-<h2>ROYAL</h2>
-<p class="price">1500 AED</p>
-<p data-en="Complete brand identity and social media templates.">هوية ملكية متكاملة وتصاميم التواصل الاجتماعي والمراسلات.</p>
-<button onclick="choose(2)" data-en="Select Package">اختر الباقة</button>
-</article>
-
-</div>
-
-<section id="order">
-
-<h2 data-en="Request Your Service">اطلب خدمتك الآن</h2>
-
-<p data-en="Choose your package and send your project details through WhatsApp.">اختر الباقة المناسبة وأرسل تفاصيل مشروعك عبر الواتساب.</p>
-
-<form id="form">
-
-<label for="customerName" data-en="Full Name">الاسم الكامل</label>
-<input id="customerName" type="text" autocomplete="name" required>
-
-<label for="customerPhone" data-en="Phone Number">رقم الهاتف</label>
-<input id="customerPhone" type="tel" autocomplete="tel" required>
-
-<label for="package" data-en="Selected Package">الباقة المطلوبة</label>
-<select id="package">
-<option>BASIC - 250 AED</option>
-<option>BUSINESS - 750 AED</option>
-<option>ROYAL - 1500 AED</option>
-</select>
-
-<label for="details" data-en="Project Details">تفاصيل المشروع</label>
-<textarea id="details" required rows="5"></textarea>
-
-<small data-en="Your details will be included in a WhatsApp message. No online payment is required.">سيتم إدراج بياناتك في رسالة واتساب. لا يوجد دفع إلكتروني.</small>
-
-<button class="submit-order" type="submit">
-<i class="fa-brands fa-whatsapp"></i>
-<span data-en="Send Order via WhatsApp">إرسال الطلب عبر واتساب</span>
-</button>
-
-</form>
-
-<p id="message" role="status"></p>
-
-</section>
-
-<section class="contact-gold">
-
-<h2 data-en="Contact Us">تواصل معنا</h2>
-
-<div class="contact-buttons">
-
-<a href="tel:+971505889672">
-<i class="fa-solid fa-phone"></i>
-Call Us
-</a>
-
-<a href="https://wa.me/971505889672" target="_blank" rel="noopener noreferrer">
-<i class="fa-brands fa-whatsapp"></i>
-WhatsApp
-</a>
-
-<a href="mailto:Ahmednogomi44@gmail.com">
-<i class="fa-solid fa-envelope"></i>
-Email
-</a>
-
-<a href="https://www.instagram.com/ahmednogomi_/" target="_blank" rel="noopener noreferrer">
-<i class="fa-brands fa-instagram"></i>
-Instagram
-</a>
-
-<a href="https://www.facebook.com/share/1CXJK44QPy/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
-<i class="fa-brands fa-facebook"></i>
-Facebook
-</a>
-
-</div>
-</section>
-
-</main>
-
-<footer>ALNEGOMI AI © 2026</footer>
-
-<script>
-let english=false;
-
-function changeLanguage(){
-english=!english;
-document.documentElement.lang=english?'en':'ar';
-document.documentElement.dir=english?'ltr':'rtl';
-
-document.querySelectorAll('[data-en]').forEach(el=>{
-if(!el.dataset.ar)el.dataset.ar=el.textContent;
-el.textContent=english?el.dataset.en:el.dataset.ar;
-});
-
-document.getElementById('message').textContent='';
-}
-
-function choose(i){
-document.getElementById('package').selectedIndex=i;
-document.getElementById('order').scrollIntoView({behavior:'smooth'});
-}
-
-document.getElementById('form').onsubmit=function(e){
-e.preventDefault();
-
-const name=document.getElementById('customerName').value.trim();
-const phone=document.getElementById('customerPhone').value.trim();
-const pack=document.getElementById('package').value;
-const details=document.getElementById('details').value.trim();
-
-if(!name||!phone||!details){
-document.getElementById('message').textContent=english?'Please complete all fields.':'يرجى إكمال جميع البيانات.';
-return;
-}
-
-const message=
-'New Order | ALNEGOMI AI\n\n'+
-'الاسم / Name: '+name+'\n'+
-'الهاتف / Phone: '+phone+'\n'+
-'الباقة / Package: '+pack+'\n'+
-'التفاصيل / Details: '+details;
-
-const url='https://wa.me/971505889672?text='+encodeURIComponent(message);
-
-document.getElementById('message').textContent=english?'Please press Send in WhatsApp to complete your request.':'اضغط إرسال داخل الواتساب لإكمال طلبك.';
-
-window.location.href=url;
-};
-</script>
-
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ALNEGOMI AI | النجومي للتصميم والذكاء الاصطناعي</title>
-<meta name="description" content="النجومي AI لخدمات تصميم الشعارات والهويات البصرية والتصاميم الرقمية أونلاين في الإمارات. AI logo design and branding services.">
+<title>ALNEGOMI AI | Premium Branding</title>
+<meta name="description" content="Premium AI-powered logo design and branding. النجومي لتصميم الشعارات والهويات البصرية">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#17120b">
-<meta property="og:title" content="ALNEGOMI AI">
-<meta property="og:description" content="Premium AI-powered branding and digital design services.">
-<meta property="og:type" content="website">
 <link rel="icon" href="logo.png">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
 <style>
-:root{
---gold:#e4c477;
---light:#f8e6b5;
---dark:#100e0b;
---border:#a68a4e;
-}
-
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
 body{
 margin:0;
-color:#f5efe3;
 font-family:Arial,Tahoma,sans-serif;
+color:#f8f0df;
 line-height:1.8;
 background:
-radial-gradient(ellipse at 90% 8%,#735222,transparent 42%),
-radial-gradient(ellipse at 5% 55%,#493719,transparent 40%),
-linear-gradient(145deg,#100e0b,#292014 55%,#0b0a09);
+radial-gradient(ellipse at 90% 5%,#79551f,transparent 45%),
+radial-gradient(ellipse at 5% 60%,#493519,transparent 40%),
+linear-gradient(145deg,#080808,#302416,#080808);
 }
-
 header{
 position:relative;
 text-align:center;
-padding:65px 20px 45px;
-background:radial-gradient(ellipse at center,#c39b4930,transparent 70%);
-border-bottom:1px solid #a68a4e66;
+padding:65px 20px 35px;
 }
-
 .logo{
-display:block;
 width:300px;
 max-width:85%;
 height:auto;
-margin:auto;
 }
-
-h1{
-font-size:clamp(28px,7vw,50px);
-letter-spacing:3px;
-margin:12px 0;
-}
-
-h1,h2,h3{color:var(--gold)}
-
-p{margin:12px 0}
-
-.intro{
-max-width:740px;
-margin:15px auto;
-}
-
-a{
-color:var(--gold);
-text-decoration:none;
-}
-
+h1,h2,h3{color:#e8c779}
+h1{letter-spacing:3px;font-size:36px}
+a{color:#e8c779;text-decoration:none}
 button,.btn{
 display:inline-block;
-background:linear-gradient(135deg,#f7dfa1,#bd9140);
-color:#17120b;
+padding:12px 20px;
+background:linear-gradient(135deg,#ffe6a5,#b78a36);
+color:#16110a;
 border:0;
 border-radius:9px;
-padding:12px 20px;
 font:inherit;
 font-weight:bold;
 cursor:pointer;
 text-align:center;
 }
-
 .lang{
 position:absolute;
-right:15px;
-top:15px;
-padding:4px 12px;
-font-size:12px;
-background:#17120b;
-color:var(--gold);
-border:1px solid var(--border);
-border-radius:20px;
+right:16px;
+top:16px;
+padding:5px 15px;
+font-size:13px;
+border:1px solid #c6a45e;
+background:#15110c;
+color:#e8c779;
+border-radius:25px;
 }
-
 nav{
 display:flex;
 justify-content:center;
 flex-wrap:wrap;
 gap:18px;
-padding:15px;
-border-bottom:1px solid #a68a4e66;
+padding:16px;
 background:#100d09aa;
-font-size:14px;
+border-block:1px solid #a68a4e88;
 }
-
-main{
-max-width:1120px;
-margin:auto;
-padding:22px 16px;
-}
-
+main{max-width:1100px;margin:auto;padding:20px 16px}
+section{margin-bottom:25px}
 .panel,article{
 padding:24px;
 border:1px solid #a68a4e99;
 border-radius:18px;
-background:linear-gradient(145deg,#392b19,#15120e 75%);
-margin-bottom:22px;
+background:linear-gradient(145deg,#392b19,#15120e);
 }
-
 .grid{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
 gap:18px;
 }
-
-article{
-display:flex;
-flex-direction:column;
-transition:transform .2s;
-}
-
-article:hover{
-transform:translateY(-4px);
-}
-
-article h3,.price,.symbol{
-text-align:center;
-}
-
-.symbol{
-font-size:34px;
-color:var(--gold);
-}
-
-.price{
-font-size:34px;
-color:var(--light);
-font-weight:bold;
-}
-
-.price small{font-size:14px}
-
-article ul{
-flex:1;
-padding-inline-start:22px;
-}
-
+article{display:flex;flex-direction:column}
+article h3,.price,.symbol{text-align:center}
+article ul{flex:1;padding-inline-start:22px}
 article li{margin:8px 0}
-
+.symbol{font-size:38px;color:#e8c779}
+.price{font-size:32px;color:#ffe6a5;font-weight:bold}
+.price small{font-size:14px}
 .royal{
-border:2px solid var(--gold);
-background:linear-gradient(145deg,#65471d,#20170e 70%);
-box-shadow:0 0 25px #d4af3720;
+border:2px solid #e8c779;
+background:linear-gradient(145deg,#72501f,#20170e);
+box-shadow:0 0 25px #d4af3730;
 }
-
 input,select,textarea{
-display:block;
 width:100%;
-background:#17130e;
-color:#fff;
-border:1px solid var(--border);
-border-radius:8px;
+display:block;
 padding:12px;
 margin:6px 0 16px;
+border:1px solid #a68a4e;
+border-radius:8px;
+background:#17130e;
+color:white;
 font:inherit;
 }
-
-label{color:var(--gold)}
-
-textarea{resize:vertical}
-
-.submit{
-width:100%;
-margin-top:12px;
-}
-
+label{color:#e8c779}
+.submit{width:100%;margin-top:15px}
 .steps{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
-gap:10px;
-}
-
-.step{
-padding:16px;
-text-align:center;
-border:1px solid #a68a4e66;
-border-radius:10px;
-background:#ffffff04;
-}
-
-.step i{
-display:block;
-font-size:26px;
-color:var(--gold);
-margin-bottom:10px;
-}
-
-details{
-padding:12px 0;
-border-bottom:1px solid #a68a4e55;
-}
-
-summary{
-cursor:pointer;
-color:var(--gold);
-}
-
-.contacts{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
+grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
 gap:12px;
 }
-
-.contacts a{
-width:100px;
+.step{
+padding:15px;
+border:1px solid #a68a4e77;
+border-radius:10px;
 text-align:center;
-padding:14px 5px;
-border:1px solid var(--border);
-border-radius:12px;
-transition:.2s;
-font-size:13px;
 }
-
-.contacts a:hover{
-background:var(--gold);
-color:#111;
+details{padding:12px 0;border-bottom:1px solid #a68a4e55}
+summary{cursor:pointer;color:#e8c779}
+.contacts{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
 }
-
-.contacts i{
-display:block;
-font-size:28px;
-margin-bottom:10px;
+.contacts a{
+padding:12px 16px;
+border:1px solid #a68a4e;
+border-radius:10px;
 }
-
 .float{
 position:fixed;
-bottom:18px;
 right:18px;
-width:54px;
-height:54px;
-display:flex;
-align-items:center;
-justify-content:center;
+bottom:18px;
 background:#20180d;
-color:var(--gold);
-border:1px solid var(--gold);
-border-radius:50%;
-font-size:30px;
+color:#e8c779;
+border:1px solid #e8c779;
+border-radius:30px;
+padding:12px 18px;
+font-weight:bold;
 z-index:10;
-box-shadow:0 4px 20px #0008;
 }
-
-footer{
-text-align:center;
-padding:24px 16px 85px;
-color:var(--gold);
-border-top:1px solid #a68a4e55;
-}
-
-small{color:#ddd}
-
-a:focus-visible,button:focus-visible{
-outline:2px solid white;
-outline-offset:3px;
-}
-
+footer{text-align:center;padding:25px 15px 85px;color:#e8c779}
 @media(max-width:600px){
-main{padding:16px}
+h1{font-size:28px}
+nav{gap:12px;font-size:13px}
 .panel,article{padding:20px}
-nav{gap:12px}
-}
-
-@media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-*{transition:none!important}
 }
 </style>
 </head>
-
 <body>
 
 <header id="home">
-
-<button class="lang" type="button" onclick="changeLanguage()" aria-label="Change language">
-AR | EN
-</button>
-
+<button class="lang" id="langButton" onclick="changeLanguage()">AR | EN</button>
 <img class="logo" src="logo.png" alt="ALNEGOMI AI">
-
 <h1>ALNEGOMI AI</h1>
-
-<h2 data-en="Your Vision. Our Intelligence.">
-رؤيتك، ننفذها بالذكاء الاصطناعي
-</h2>
-
-<p class="intro" data-en="Premium visual identities and innovative digital designs, combining creativity and artificial intelligence.">
-هويات بصرية فاخرة وتصاميم رقمية مبتكرة تجمع بين الإبداع والذكاء الاصطناعي.
-</p>
-
-<p data-en="Preview first. Pay after approval.">
-شاهد التصميم أولاً وادفع بعد الموافقة.
-</p>
-
-<a class="btn" href="#services" data-en="Explore Our Services">
-اكتشف خدماتنا
-</a>
-
+<h2 data-ar="رؤيتك، ننفذها بالذكاء الاصطناعي">Your Vision. Our Intelligence.</h2>
+<p data-ar="هويات بصرية فاخرة وتصاميم رقمية مبتكرة باستخدام الذكاء الاصطناعي.">Premium branding and innovative AI-powered digital designs.</p>
+<p data-ar="شاهد التصميم أولاً وادفع بعد الموافقة.">Preview First. Pay After Approval.</p>
+<a class="btn" href="#services" data-ar="اكتشف خدماتنا">Explore Our Services</a>
 </header>
 
 <nav>
-<a href="#home" data-en="Home">الرئيسية</a>
-<a href="#about" data-en="About Us">من نحن</a>
-<a href="#services" data-en="Services">الخدمات</a>
-<a href="#order" data-en="Order Now">اطلب الآن</a>
-<a href="#contact" data-en="Contact">التواصل</a>
+<a href="#home" data-ar="الرئيسية">Home</a>
+<a href="#about" data-ar="من نحن">About</a>
+<a href="#services" data-ar="الخدمات">Services</a>
+<a href="#order" data-ar="اطلب الآن">Order Now</a>
+<a href="#contact" data-ar="التواصل">Contact</a>
 </nav>
 
 <main>
 
 <section id="about" class="panel">
-
-<h2 data-en="About ALNEGOMI AI">
-عن النجومي
-</h2>
-
-<p data-en="ALNEGOMI AI offers online logo design, visual branding and digital design services for individuals, entrepreneurs and businesses using artificial intelligence tools.">
-النجومي AI تقدم خدمات تصميم الشعارات والهويات البصرية والتصاميم الرقمية للأفراد ورواد الأعمال والشركات عبر الإنترنت باستخدام أدوات الذكاء الاصطناعي.
+<h2 data-ar="عن النجومي">About ALNEGOMI AI</h2>
+<p data-ar="النجومي تقدم خدمات تصميم الشعارات والهويات البصرية والتصاميم الرقمية للأفراد ورواد الأعمال والشركات عبر الإنترنت باستخدام الذكاء الاصطناعي.">
+ALNEGOMI AI provides online logo design, visual branding and digital design services for individuals, entrepreneurs and businesses using artificial intelligence.
 </p>
-
+<p data-ar="نحوّل أفكارك إلى هوية بصرية مميزة تعكس قيمة علامتك التجارية وطموحاتك.">
+We transform your ideas into a distinctive visual identity that reflects your brand's values and ambitions.
+</p>
 </section>
 
 <section id="services">
-
-<h2 style="text-align:center" data-en="Our Services and Packages">
-خدماتنا وباقاتنا
-</h2>
+<h2 style="text-align:center" data-ar="خدماتنا وباقاتنا">Our Services & Packages</h2>
 
 <div class="grid">
 
 <article>
-
-<div class="symbol">
-<i class="fa-solid fa-pen-nib"></i>
-</div>
-
-<h3>BASIC</h3>
-
-<div class="price">
-250 <small>AED</small>
-</div>
-
-<p data-en="A professional start for your brand.">
-بداية احترافية لعلامتك التجارية.
-</p>
-
+<div class="symbol">✦</div>
+<h3 data-ar="الباقة الأساسية">BASIC</h3>
+<div class="price">250 <small data-ar="درهم">AED</small></div>
+<p data-ar="بداية احترافية لعلامتك التجارية.">A professional start for your brand.</p>
 <ul>
-<li data-en="Professional logo design">تصميم شعار احترافي</li>
-<li data-en="Two initial design concepts">نموذجان أوليان للتصميم</li>
-<li data-en="Two revisions">تعديلان على التصميم</li>
-<li data-en="Digital delivery">تسليم إلكتروني</li>
+<li data-ar="تصميم شعار احترافي">Professional Logo Design</li>
+<li data-ar="نموذجان أوليان">Two Initial Concepts</li>
+<li data-ar="تعديلان على التصميم">Two Revisions</li>
+<li data-ar="تسليم إلكتروني">Digital Delivery</li>
 </ul>
-
-<button onclick="choose(0)" data-en="Select BASIC">
-اختر الباقة
-</button>
-
+<button onclick="choose(0)" data-ar="اختر الباقة">Select Package</button>
 </article>
 
 <article>
-
-<div class="symbol">
-<i class="fa-solid fa-briefcase"></i>
-</div>
-
-<h3>BUSINESS</h3>
-
-<div class="price">
-750 <small>AED</small>
-</div>
-
-<p data-en="A distinctive visual identity for your business.">
-هوية بصرية مميزة لأعمالك.
-</p>
-
+<div class="symbol">◇</div>
+<h3 data-ar="باقة الأعمال">BUSINESS</h3>
+<div class="price">750 <small data-ar="درهم">AED</small></div>
+<p data-ar="هوية بصرية مميزة لأعمالك.">A distinctive identity for your business.</p>
 <ul>
-<li data-en="Professional logo design">تصميم شعار احترافي</li>
-<li data-en="Visual brand identity">هوية بصرية للعلامة التجارية</li>
-<li data-en="Brand colors and typography">ألوان وخطوط الهوية</li>
-<li data-en="Business card design">تصميم بطاقة أعمال</li>
-<li data-en="Digital delivery">تسليم إلكتروني</li>
+<li data-ar="تصميم شعار احترافي">Professional Logo Design</li>
+<li data-ar="هوية بصرية">Visual Brand Identity</li>
+<li data-ar="ألوان وخطوط الهوية">Brand Colors & Typography</li>
+<li data-ar="تصميم بطاقة أعمال">Business Card Design</li>
+<li data-ar="تسليم إلكتروني">Digital Delivery</li>
 </ul>
-
-<button onclick="choose(1)" data-en="Select BUSINESS">
-اختر الباقة
-</button>
-
+<button onclick="choose(1)" data-ar="اختر الباقة">Select Package</button>
 </article>
 
 <article class="royal">
-
-<div class="symbol">
-<i class="fa-solid fa-crown"></i>
-</div>
-
-<h3>ROYAL</h3>
-
-<div class="price">
-1,500 <small>AED</small>
-</div>
-
-<p data-en="A complete premium brand experience.">
-تجربة ملكية متكاملة لعلامتك التجارية.
-</p>
-
+<div class="symbol">♔</div>
+<h3 data-ar="الباقة الملكية">ROYAL</h3>
+<div class="price">1,500 <small data-ar="درهم">AED</small></div>
+<p data-ar="تجربة ملكية متكاملة لعلامتك التجارية.">A complete premium brand experience.</p>
 <ul>
-<li data-en="Complete premium visual identity">هوية بصرية ملكية متكاملة</li>
-<li data-en="Professional logo design">تصميم شعار احترافي</li>
-<li data-en="Brand colors and typography">ألوان وخطوط الهوية</li>
-<li data-en="Business stationery and cards">تصاميم المراسلات وبطاقات الأعمال</li>
-<li data-en="Social media templates">قوالب التواصل الاجتماعي</li>
-<li data-en="Digital delivery">تسليم إلكتروني</li>
+<li data-ar="هوية بصرية ملكية متكاملة">Complete Premium Visual Identity</li>
+<li data-ar="تصميم شعار احترافي">Professional Logo Design</li>
+<li data-ar="ألوان وخطوط الهوية">Brand Colors & Typography</li>
+<li data-ar="تصاميم المراسلات وبطاقات الأعمال">Business Stationery & Cards</li>
+<li data-ar="قوالب التواصل الاجتماعي">Social Media Templates</li>
+<li data-ar="تسليم إلكتروني">Digital Delivery</li>
 </ul>
-
-<button onclick="choose(2)" data-en="Select ROYAL">
-اختر الباقة
-</button>
-
+<button onclick="choose(2)" data-ar="اختر الباقة">Select Package</button>
 </article>
 
 </div>
-
 </section>
 
 <section class="panel">
-
-<h2 data-en="How It Works">
-كيف نعمل؟
-</h2>
-
+<h2 data-ar="كيف نعمل؟">How It Works</h2>
 <div class="steps">
-
-<div class="step">
-<i class="fa-solid fa-list-check"></i>
-<span data-en="1. Choose your package">
-١. اختر الباقة
-</span>
+<div class="step" data-ar="١. اختر الباقة">1. Choose Package</div>
+<div class="step" data-ar="٢. أرسل تفاصيل المشروع">2. Send Details</div>
+<div class="step" data-ar="٣. التصميم والمعاينة">3. Design & Preview</div>
+<div class="step" data-ar="٤. المراجعة والموافقة">4. Review & Approval</div>
+<div class="step" data-ar="٥. الدفع والتسليم النهائي">5. Payment & Delivery</div>
 </div>
-
-<div class="step">
-<i class="fa-solid fa-file-pen"></i>
-<span data-en="2. Send project details">
-٢. أرسل تفاصيل المشروع
-</span>
-</div>
-
-<div class="step">
-<i class="fa-solid fa-wand-magic-sparkles"></i>
-<span data-en="3. Design and preview">
-٣. التصميم والمعاينة
-</span>
-</div>
-
-<div class="step">
-<i class="fa-solid fa-check-double"></i>
-<span data-en="4. Review and approval">
-٤. المراجعة والموافقة
-</span>
-</div>
-
-<div class="step">
-<i class="fa-solid fa-wallet"></i>
-<span data-en="5. Payment and final delivery">
-٥. الدفع والتسليم النهائي
-</span>
-</div>
-
-</div>
-
-<p data-en="Delivery dates are agreed after reviewing project details and confirming the order.">
-يتم تحديد موعد التسليم بعد مراجعة تفاصيل المشروع وتأكيد الطلب.
-</p>
-
+<p data-ar="يتم تحديد موعد التسليم بعد مراجعة تفاصيل المشروع وتأكيد الطلب.">Delivery dates are agreed after reviewing project details and confirming the order.</p>
 </section>
 
 <section id="order" class="panel">
+<h2 data-ar="اطلب خدمتك الآن">Request Your Service</h2>
 
-<h2 data-en="Request Your Service">
-اطلب خدمتك الآن
-</h2>
+<form id="orderForm">
 
-<p data-en="Complete your details and send your request through WhatsApp.">
-أكمل بياناتك وأرسل طلبك عبر الواتساب.
-</p>
+<label for="customerName" data-ar="الاسم الكامل">Full Name</label>
+<input id="customerName" autocomplete="name" maxlength="100" required>
 
-<form id="form">
-
-<label for="customerName" data-en="Full Name">
-الاسم الكامل
-</label>
-
-<input id="customerName" type="text" autocomplete="name" maxlength="100" required>
-
-<label for="customerPhone" data-en="Phone Number">
-رقم الهاتف
-</label>
-
+<label for="customerPhone" data-ar="رقم الهاتف">Phone Number</label>
 <input id="customerPhone" type="tel" autocomplete="tel" maxlength="30" required>
 
-<label for="brandName" data-en="Brand or Business Name">
-اسم الشركة أو العلامة التجارية
-</label>
+<label for="brandName" data-ar="اسم الشركة أو العلامة التجارية">Brand Name</label>
+<input id="brandName" maxlength="150" required>
 
-<input id="brandName" type="text" maxlength="150" required>
-
-<label for="package" data-en="Selected Package">
-الباقة المطلوبة
-</label>
-
+<label for="package" data-ar="الباقة المطلوبة">Selected Package</label>
 <select id="package">
-<option>BASIC - 250 AED</option>
-<option>BUSINESS - 750 AED</option>
-<option>ROYAL - 1500 AED</option>
+<option value="BASIC - 250 AED" data-ar="الأساسية - 250 درهم">BASIC - 250 AED</option>
+<option value="BUSINESS - 750 AED" data-ar="الأعمال - 750 درهم">BUSINESS - 750 AED</option>
+<option value="ROYAL - 1500 AED" data-ar="الملكية - 1500 درهم">ROYAL - 1500 AED</option>
 </select>
 
-<label for="details" data-en="Project Details">
-تفاصيل المشروع
-</label>
-
+<label for="details" data-ar="تفاصيل المشروع">Project Details</label>
 <textarea id="details" rows="5" maxlength="1000" required></textarea>
 
-<small data-en="Your details will be included in a WhatsApp message for you to review and send. Do not include sensitive information.">
-سيتم إدراج بياناتك في رسالة واتساب لمراجعتها وإرسالها. لا ترسل معلومات حساسة.
-</small>
+<small data-ar="سيتم تجهيز طلبك في رسالة واتساب لمراجعتها وإرسالها. لا تكتب معلومات حساسة.">Your request will be prepared in WhatsApp for review and sending. Do not include sensitive information.</small>
 
-<button class="submit" type="submit">
-<i class="fa-brands fa-whatsapp"></i>
-<span data-en="Send Order via WhatsApp">
-إرسال الطلب عبر واتساب
-</span>
-</button>
+<button class="submit" type="submit" data-ar="إرسال الطلب عبر واتساب">Send Order via WhatsApp</button>
 
 </form>
-
 <p id="message" role="status"></p>
-
 </section>
 
 <section class="panel">
-
-<h2 data-en="Frequently Asked Questions">
-الأسئلة الشائعة
-</h2>
+<h2 data-ar="الأسئلة الشائعة">Frequently Asked Questions</h2>
 
 <details>
-
-<summary data-en="Are all services online?">
-هل جميع الخدمات أونلاين؟
-</summary>
-
-<p data-en="Yes. All orders, previews, communication and delivery are handled online.">
-نعم، جميع الطلبات والمعاينات والتواصل والتسليم تتم إلكترونياً.
-</p>
-
+<summary data-ar="هل جميع الخدمات أونلاين؟">Are all services online?</summary>
+<p data-ar="نعم، من الطلب حتى التسليم النهائي.">Yes, from ordering to final delivery.</p>
 </details>
 
 <details>
-
-<summary data-en="When do I pay?">
-متى يتم الدفع؟
-</summary>
-
-<p data-en="Payment is arranged after previewing and approving the design, before final delivery.">
-يتم الاتفاق على الدفع بعد معاينة التصميم والموافقة عليه، وقبل التسليم النهائي.
-</p>
-
+<summary data-ar="متى يتم الدفع؟">When do I pay?</summary>
+<p data-ar="بعد معاينة التصميم والموافقة عليه وقبل التسليم النهائي.">After preview and approval, before final delivery.</p>
 </details>
 
 <details>
-
-<summary data-en="When will my design be delivered?">
-متى يتم تسليم التصميم؟
-</summary>
-
-<p data-en="The delivery date is agreed after reviewing your project details.">
-يتم تحديد موعد التسليم بعد مراجعة تفاصيل المشروع.
-</p>
-
+<summary data-ar="متى يتم التسليم؟">When is delivery?</summary>
+<p data-ar="يتم الاتفاق على الموعد بعد مراجعة المشروع.">The delivery date is agreed after reviewing your project.</p>
 </details>
 
 <details>
-
-<summary data-en="Can I request revisions?">
-هل يمكن طلب تعديلات؟
-</summary>
-
-<p data-en="Yes, according to the selected package and agreed project scope.">
-نعم، وفقاً للباقة المختارة ونطاق العمل المتفق عليه.
-</p>
-
+<summary data-ar="هل يمكن طلب تعديلات؟">Can I request revisions?</summary>
+<p data-ar="نعم، حسب الباقة ونطاق العمل المتفق عليه.">Yes, according to the selected package and agreed scope.</p>
 </details>
 
 </section>
 
 <section id="contact" class="panel">
-
-<h2 style="text-align:center" data-en="Contact Us">
-تواصل معنا
-</h2>
-
+<h2 style="text-align:center" data-ar="تواصل معنا">Contact Us</h2>
 <div class="contacts">
-
-<a href="tel:+971505889672">
-<i class="fa-solid fa-phone"></i>
-Call Us
-</a>
-
-<a href="https://wa.me/971505889672" target="_blank" rel="noopener noreferrer">
-<i class="fa-brands fa-whatsapp"></i>
-WhatsApp
-</a>
-
-<a href="mailto:Ahmednogomi44@gmail.com">
-<i class="fa-solid fa-envelope"></i>
-Email
-</a>
-
-<a href="https://www.instagram.com/ahmednogomi_/" target="_blank" rel="noopener noreferrer">
-<i class="fa-brands fa-instagram"></i>
-Instagram
-</a>
-
-<a href="https://www.facebook.com/share/1CXJK44QPy/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
-<i class="fa-brands fa-facebook"></i>
-Facebook
-</a>
-
+<a href="tel:+971505889672" data-ar="اتصال">Call Us</a>
+<a href="https://wa.me/971505889672" data-ar="واتساب">WhatsApp</a>
+<a href="mailto:Ahmednogomi44@gmail.com" data-ar="البريد الإلكتروني">Email</a>
+<a href="https://www.instagram.com/ahmednogomi_/" data-ar="إنستغرام">Instagram</a>
+<a href="https://www.facebook.com/share/1CXJK44QPy/?mibextid=wwXIfr" data-ar="فيسبوك">Facebook</a>
 </div>
-
 </section>
 
 </main>
 
-<a class="float" href="https://wa.me/971505889672" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-<i class="fa-brands fa-whatsapp"></i>
-</a>
+<a class="float" href="https://wa.me/971505889672" data-ar="واتساب">WhatsApp</a>
 
 <footer>
-
 <strong>ALNEGOMI AI © 2026</strong>
-
-<p data-en="All rights reserved.">
-جميع الحقوق محفوظة.
-</p>
-
+<p data-ar="جميع الحقوق محفوظة.">All Rights Reserved.</p>
 </footer>
 
 <script>
-
-let english=false;
+let arabic=false;
 
 function changeLanguage(){
+arabic=!arabic;
 
-english=!english;
+document.documentElement.lang=arabic?'ar':'en';
+document.documentElement.dir=arabic?'rtl':'ltr';
 
-document.documentElement.lang=english?'en':'ar';
-
-document.documentElement.dir=english?'ltr':'rtl';
-
-document.querySelectorAll('[data-en]').forEach(el=>{
-
-if(!el.dataset.ar){
-el.dataset.ar=el.textContent.trim();
+document.querySelectorAll('[data-ar]').forEach(el=>{
+if(!el.dataset.en){
+el.dataset.en=el.textContent.trim();
 }
-
-el.textContent=english?el.dataset.en:el.dataset.ar;
-
+el.textContent=arabic?el.dataset.ar:el.dataset.en;
 });
 
 document.getElementById('message').textContent='';
-
 }
 
-function choose(i){
-
-document.getElementById('package').selectedIndex=i;
-
+function choose(index){
+document.getElementById('package').selectedIndex=index;
 document.getElementById('order').scrollIntoView();
-
 }
 
-document.getElementById('form').addEventListener('submit',function(e){
-
+document.getElementById('orderForm').addEventListener('submit',function(e){
 e.preventDefault();
 
 const val=id=>document.getElementById(id).value.trim();
 
-const fields=[
-'customerName',
-'customerPhone',
-'brandName',
-'details'
-];
-
-if(fields.some(id=>!val(id))){
-
-document.getElementById('message').textContent=english
-?'Please complete all fields.'
-:'يرجى إكمال جميع البيانات.';
-
+if(['customerName','customerPhone','brandName','details'].some(id=>!val(id))){
+document.getElementById('message').textContent=arabic?'يرجى إكمال جميع البيانات.':'Please complete all fields.';
 return;
-
 }
 
 const message=[
 'NEW ORDER | ALNEGOMI AI',
 '',
-'الاسم / Name: '+val('customerName'),
-'الهاتف / Phone: '+val('customerPhone'),
-'العلامة التجارية / Brand: '+val('brandName'),
-'الباقة / Package: '+val('package'),
-'التفاصيل / Details: '+val('details')
+'Name: '+val('customerName'),
+'Phone: '+val('customerPhone'),
+'Brand: '+val('brandName'),
+'Package: '+val('package'),
+'Details: '+val('details')
 ].join('\n');
 
-const url='https://wa.me/971505889672?text='+encodeURIComponent(message);
+document.getElementById('message').textContent=arabic?'اضغط إرسال داخل واتساب لإكمال الطلب.':'Press Send in WhatsApp to complete your order.';
 
-document.getElementById('message').textContent=english
-?'Press Send in WhatsApp to complete your request.'
-:'اضغط إرسال داخل الواتساب لإكمال طلبك.';
-
-window.location.href=url;
-
+window.location.href='https://wa.me/971505889672?text='+encodeURIComponent(message);
 });
-
 </script>
 
 </body>
 </html>
-
