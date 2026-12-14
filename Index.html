@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALNEGOMI AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#eee;font-family:Arial,sans-serif}
+header{text-align:center;padding:60px 20px;background:linear-gradient(145deg,#080808,#302719)}
+h1{color:#d4af37;font-size:42px;letter-spacing:3px}
+h2,h3{color:#d4af37}
+main{max-width:1100px;margin:auto;padding:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+article,section{background:#151515;border:1px solid #9e8035;border-radius:14px;padding:24px;margin-bottom:20px}
+.price{font-size:32px;color:#d4af37}
+button{background:#d4af37;color:#111;border:0;border-radius:7px;padding:14px;cursor:pointer;font-weight:bold}
+input,select,textarea{width:100%;padding:14px;margin:8px 0;background:#222;color:white;border:1px solid #9e8035;border-radius:6px}
+footer{text-align:center;padding:30px;color:#d4af37}
+small{color:#bbb}
+</style>
+</head>
+<body>
+<header>
+<button onclick="changeLanguage()">English / العربية</button>
+<h1>ALNEGOMI AI</h1>
+<h2 data-en="Your Vision. Our Intelligence.">رؤيتك، ننفذها بالذكاء الاصطناعي</h2>
+<p data-en="Preview first. Pay after approval.">شاهد التصميم أولاً وادفع بعد الموافقة</p>
+<small data-en="Demo website. Payments and real orders are not enabled.">موقع تجريبي — الدفع والطلبات الحقيقية غير مفعلة.</small>
+</header>
+<main>
+<h2 data-en="Our Services">خدماتنا</h2>
+<div class="grid">
+<article>
+<h2>BASIC</h2>
+<p class="price">250 AED</p>
+<p data-en="Professional logo, two concepts and two revisions.">شعار احترافي، نموذجان وتعديلان.</p>
+<button onclick="choose(0)" data-en="Select">اختر الباقة</button>
+</article>
+<article>
+<h2>BUSINESS</h2>
+<p class="price">750 AED</p>
+<p data-en="Logo, visual identity and business card.">شعار وهوية بصرية وكرت أعمال.</p>
+<button onclick="choose(1)" data-en="Select">اختر الباقة</button>
+</article>
+<article>
+<h2>ROYAL</h2>
+<p class="price">1500 AED</p>
+<p data-en="Complete brand identity and social media templates.">هوية ملكية متكاملة وتصاميم التواصل الاجتماعي والمراسلات.</p>
+<button onclick="choose(2)" data-en="Select">اختر الباقة</button>
+</article>
+</div>
+<section id="order">
+<h2 data-en="Demo Order">تجربة طلب الخدمة</h2>
+<p data-en="Use fictional information only. No data is transmitted.">استخدم بيانات وهمية فقط. لا يتم إرسال البيانات.</p>
+<form id="form">
+<select id="package">
+<option>BASIC - 250 AED</option>
+<option>BUSINESS - 750 AED</option>
+<option>ROYAL - 1500 AED</option>
+</select>
+<textarea required rows="5" placeholder="Project details / تفاصيل المشروع"></textarea>
+<button data-en="Test Order">تجربة الطلب</button>
+</form>
+<p id="message"></p>
+</section>
+<section>
+<h2 data-en="Dashboard Preview">معاينة لوحة التحكم</h2>
+<p><span data-en="Demo orders">الطلبات التجريبية</span>: <span id="count">0</span></p>
+<p><span data-en="Actual revenue">الإيرادات الفعلية</span>: 0 AED</p>
+</section>
+</main>
+<footer>ALNEGOMI AI © 2026</footer>
+<script>
+let english=false;
+let count=0;
+function changeLanguage(){
+english=!english;
+document.documentElement.lang=english?'en':'ar';
+document.documentElement.dir=english?'ltr':'rtl';
+document.querySelectorAll('[data-en]').forEach(el=>{
+if(!el.dataset.ar)el.dataset.ar=el.textContent;
+el.textContent=english?el.dataset.en:el.dataset.ar;
+});
+document.getElementById('message').textContent='';
+}
+function choose(i){
+document.getElementById('package').selectedIndex=i;
+document.getElementById('order').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('form').onsubmit=function(e){
+e.preventDefault();
+document.getElementById('count').textContent=++count;
+document.getElementById('message').textContent=english?'Demo completed. No real order was sent.':'تمت التجربة بنجاح. لم يتم إرسال طلب حقيقي.';
+};
+</script>
+</body>
+</html>
