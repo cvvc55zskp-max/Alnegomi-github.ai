@@ -95,5 +95,72 @@ document.getElementById('count').textContent=++count;
 document.getElementById('message').textContent=english?'Demo completed. No real order was sent.':'تمت التجربة بنجاح. لم يتم إرسال طلب حقيقي.';
 };
 </script>
+<style>
+.contact-gold {
+  background: #080808;
+  color: #D4AF37;
+  text-align: center;
+  padding: 40px 15px;
+  border-top: 1px solid #D4AF37;
+}
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+.contact-buttons a {
+  color: #D4AF37;
+  border: 1px solid #D4AF37;
+  border-radius: 12px;
+  padding: 20px 12px;
+  width: 115px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.contact-buttons a:hover {
+  background: #D4AF37;
+  color: #000;
+}
+.contact-buttons i {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<section class="contact-gold">
+  <h2>تواصل معنا | Contact Us</h2>
+  <div class="contact-buttons">
+
+    <a href="tel:+971505889672">
+      <i class="fa-solid fa-phone"></i>
+      Call Us
+    </a>
+
+    <a href="https://wa.me/971505889672" target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-whatsapp"></i>
+      WhatsApp
+    </a>
+
+    <a href="mailto:Ahmednogomi44@gmail.com">
+      <i class="fa-solid fa-envelope"></i>
+      Email
+    </a>
+
+    <a href="https://www.instagram.com/ahmednogomi_/" target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-instagram"></i>
+      Instagram
+    </a>
+
+    <a href="https://www.facebook.com/share/1CXJK44QPy/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-facebook"></i>
+      Facebook
+    </a>
+
+  </div>
+</section>
 </body>
 </html>
